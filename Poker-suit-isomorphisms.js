@@ -35,3 +35,6 @@ Example:
   boards_isomorphic("AcAh2h", "AsAd2d") # True
   boards_isomorphic("AcAh2h", "AsAd2c") # False
 */
+
+
+// Solution
