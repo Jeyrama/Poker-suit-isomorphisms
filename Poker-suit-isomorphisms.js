@@ -49,3 +49,22 @@ const boardsIsomorphic = (board0, board1) => {
 }
 
 // or
+
+function boardsIsomorphic(b0,b1){
+  ranks = "23456789TJQKA";
+  suits = "cdhs";
+  if (b0.length!=b1.length) return false;
+  let a1=[0,0,0,0]; let r,s;
+  for (let i=0; i<b0.length; i=i+2){
+      r=ranks.indexOf(b0[i]); s=suits.indexOf(b0[i+1]);
+      a1[s]=a1[s]|1<<r;
+  }
+  let a2=[0,0,0,0];
+  for (let i=0; i<b1.length; i=i+2){
+      r=ranks.indexOf(b1[i]); s=suits.indexOf(b1[i+1]);
+      a2[s]=a2[s]|1<<r;
+  }
+  a1=a1.sort((x,y)=>x-y);a2=a2.sort((x,y)=>x-y);
+  for (let i=0; i<a1.length; i++) if (a1[i]!=a2[i]) return false;
+  return true;
+}
