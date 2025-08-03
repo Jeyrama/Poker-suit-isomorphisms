@@ -47,3 +47,5 @@ const boardsIsomorphic = (board0, board1) => {
   
   return dossier(board0) === dossier(board1);
 }
+
+// or
