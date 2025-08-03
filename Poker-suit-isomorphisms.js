@@ -38,3 +38,12 @@ Example:
 
 
 // Solution
+
+const boardsIsomorphic = (board0, board1) => {
+  const dossier = board =>
+    [...'cdhs'].map(suit => board.match(new RegExp(`.(?=${suit})|`, 'g'))
+                                 .sort().join``)
+               .sort().join`|`;
+  
+  return dossier(board0) === dossier(board1);
+}
